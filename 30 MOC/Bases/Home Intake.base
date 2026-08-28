@@ -1,0 +1,28 @@
+filters:
+  and:
+    - file.inFolder("00 Inbox")
+    - 'file.ext == "md"'
+    - '!file.inFolder("00 Inbox/Apple Books") || file.inFolder("00 Inbox/Apple Books/Current")'
+formulas:
+  channel: 'if(file.inFolder("00 Inbox/Apple Books/Current"), "Apple Books", if(file.inFolder("00 Inbox/Newledge"), "Newledge", if(file.inFolder("00 Inbox/RSS"), "RSS", if(file.inFolder("00 Inbox/Bilibili"), "Bilibili", if(file.inFolder("00 Inbox/Web"), "Web", if(file.inFolder("00 Inbox/Mobile"), "Mobile", "Manual"))))))'
+  arrived: 'if(captured, date(captured.toString()), if(note["收藏时间"], date(note["收藏时间"].toString()), if(note["创建时间"], date(note["创建时间"].toString()), file.ctime)))'
+properties:
+  file.name:
+    displayName: 待处理内容
+  formula.channel:
+    displayName: 入口
+  formula.arrived:
+    displayName: 收到
+views:
+  - type: list
+    name: 候读
+    limit: 8
+    order:
+      - file.name
+      - formula.channel
+      - formula.arrived
+    sort:
+      - property: formula.arrived
+        direction: DESC
+      - property: file.name
+        direction: ASC

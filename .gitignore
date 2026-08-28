@@ -1,0 +1,22 @@
+# macOS metadata
+.DS_Store
+
+# Per-device Obsidian state
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache/
+
+# Local credentials and plugin state
+.obsidian/plugins/**/data.json
+.claudian/
+
+# Private intake, source bodies, logs and runtime state are not part of this demo
+00 Inbox/**/*
+!00 Inbox/
+!00 Inbox/**/
+!00 Inbox/**/.gitkeep
+90 System/State/*.json
+
+# Local trash and temporary files
+.trash/
+*.tmp

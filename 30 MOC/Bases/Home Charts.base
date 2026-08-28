@@ -1,0 +1,74 @@
+filters:
+  or:
+    - and:
+        - file.inFolder("20 Wiki")
+        - 'type == "wiki"'
+    - and:
+        - file.inFolder("10 Sources")
+        - 'file.ext == "md"'
+formulas:
+  one: '1'
+  activity_date: 'if(file.inFolder("20 Wiki"), if(note.updated, date(note.updated.toString()), null), if(captured, date(captured.toString()), if(note["收藏时间"], date(note["收藏时间"].toString()), if(note["创建时间"], date(note["创建时间"].toString()), null))))'
+  activity_week: 'if(formula.activity_date, formula.activity_date.format("YYYY-[W]WW"), "")'
+properties:
+  note.domain:
+    displayName: 领域
+  formula.one:
+    displayName: 知识页
+  formula.activity_week:
+    displayName: 周
+views:
+  - type: chart
+    name: 领域分布
+    filters:
+      and:
+        - file.inFolder("20 Wiki")
+        - 'type == "wiki"'
+    order:
+      - formula.one
+    xAxis: note.domain
+    aggregation: sum
+    chartType: bar
+    barWidth: 46
+    showLabels: true
+    showLegend: false
+    showXLabels: true
+    showYLabels: false
+    showXLine: true
+    xLineStyle: dotted
+    xLineWidth: 0.5
+    showYLine: false
+    animation: true
+    colors:
+      - var(--color-accent)
+  - type: chart
+    name: 八周生长
+    filters:
+      and:
+        - 'formula.activity_date'
+        - 'formula.activity_date >= today() - "8w"'
+    order:
+      - formula.one
+    sort:
+      - property: formula.activity_week
+        direction: ASC
+    xAxis: formula.activity_week
+    aggregation: sum
+    chartType: line
+    lineSmooth: monotone
+    lineArea: gradient
+    lineWidth: 2
+    showPoints: true
+    connectZeros: true
+    showLabels: true
+    showLegend: false
+    showXLabels: true
+    rotateXLabels: -30
+    showYLabels: false
+    showXLine: true
+    xLineStyle: dotted
+    xLineWidth: 0.5
+    showYLine: false
+    animation: true
+    colors:
+      - var(--color-accent)

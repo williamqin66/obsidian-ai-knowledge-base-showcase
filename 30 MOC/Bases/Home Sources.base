@@ -1,0 +1,27 @@
+filters:
+  and:
+    - file.inFolder("10 Sources")
+    - 'file.ext == "md"'
+formulas:
+  kind: 'if(file.inFolder("10 Sources/Clippings"), "网页剪藏", if(file.inFolder("10 Sources/Papers"), "论文", if(file.inFolder("10 Sources/Books"), "书籍", if(file.inFolder("10 Sources/Documents"), "文档", "个人笔记"))))'
+  acquired: 'if(captured, date(captured.toString()), if(note["收藏时间"], date(note["收藏时间"].toString()), if(note["创建时间"], date(note["创建时间"].toString()), file.ctime)))'
+properties:
+  file.name:
+    displayName: Source
+  formula.kind:
+    displayName: 类型
+  formula.acquired:
+    displayName: 收录
+views:
+  - type: list
+    name: 新近收藏
+    limit: 7
+    order:
+      - file.name
+      - formula.kind
+      - formula.acquired
+    sort:
+      - property: formula.acquired
+        direction: DESC
+      - property: file.name
+        direction: ASC

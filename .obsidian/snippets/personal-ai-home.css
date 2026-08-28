@@ -1,0 +1,507 @@
+/* Personal AI Knowledge Base — scoped homepage treatment */
+.personal-ai-home {
+  /* Follow the active theme instead of imposing a homepage-only brand color. */
+  --home-accent: var(--text-accent);
+  --home-surface: color-mix(in srgb, var(--background-secondary) 72%, var(--background-primary));
+  --home-line: color-mix(in srgb, var(--text-normal) 9%, transparent);
+  --home-link: var(--link-color);
+}
+
+.markdown-preview-view.personal-ai-home .markdown-preview-sizer,
+.markdown-source-view.mod-cm6.personal-ai-home .cm-contentContainer {
+  max-width: 1160px;
+  margin-inline: auto;
+}
+
+.markdown-preview-view.personal-ai-home,
+.markdown-source-view.mod-cm6.personal-ai-home {
+  container-name: home-pane;
+  container-type: inline-size;
+}
+
+/* 首页阅读时不展示后台属性，让第一屏直接从知识开始。 */
+.markdown-preview-view.personal-ai-home .metadata-container,
+.markdown-preview-view.personal-ai-home .frontmatter-container {
+  display: none;
+}
+
+.personal-ai-home .inline-title {
+  display: none;
+}
+
+.personal-ai-home h1 {
+  margin: 2.8rem 0 0.7rem;
+  font-size: clamp(2.65rem, 5.4vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  font-weight: 650;
+}
+
+.personal-ai-home h2 {
+  margin-top: 4.2rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--home-line);
+  font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+  letter-spacing: -0.025em;
+}
+
+.personal-ai-home h3 {
+  margin-top: 2.2rem;
+  letter-spacing: -0.015em;
+}
+
+.personal-ai-home .callout[data-callout="home-hero"] {
+  margin: 1.1rem 0 2.4rem;
+  padding: 1.1rem 1.25rem;
+  border: 0;
+  border-left: 2px solid color-mix(in srgb, var(--home-accent) 72%, transparent);
+  border-radius: 0 0.7rem 0.7rem 0;
+  background: color-mix(in srgb, var(--home-accent) 6%, var(--background-primary));
+  box-shadow: none;
+}
+
+.personal-ai-home .callout[data-callout="home-hero"] .callout-title {
+  color: var(--home-link);
+  font-size: 1rem;
+  letter-spacing: 0.01em;
+  font-weight: 520;
+}
+
+.personal-ai-home .callout[data-callout="home-hero"] .callout-icon {
+  display: none;
+}
+
+/* A quiet editorial cover: image first, caption kept secondary. */
+.personal-ai-home .callout[data-callout="home-cover"] {
+  margin: 2.6rem 0 3.2rem;
+  padding: 0 !important;
+  overflow: hidden;
+  border: 0 !important;
+  outline: 0;
+  border-radius: calc(var(--radius-l, 12px) + 8px);
+  corner-shape: var(--corner-shape, superellipse(1.1));
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.personal-ai-home .callout[data-callout="home-cover"] > .callout-title {
+  display: none;
+}
+
+.personal-ai-home .callout[data-callout="home-cover"] > .callout-content {
+  position: relative;
+  width: 100%;
+  height: clamp(13rem, 28vw, 21rem);
+  min-height: 0;
+  margin: 0;
+  padding: 0 !important;
+  overflow: hidden;
+  border-radius: inherit;
+  corner-shape: var(--corner-shape, superellipse(1.1));
+}
+
+.personal-ai-home .callout[data-callout="home-cover"] p {
+  margin: 0 !important;
+}
+
+.personal-ai-home .callout[data-callout="home-cover"] > .callout-content > p:first-child,
+.personal-ai-home .callout[data-callout="home-cover"] .image-embed,
+.personal-ai-home .callout[data-callout="home-cover"] img {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+}
+
+.personal-ai-home .callout[data-callout="home-cover"] img {
+  object-fit: cover !important;
+  object-position: center;
+  background: transparent !important;
+}
+
+.personal-ai-home .callout[data-callout="home-cover"] > .callout-content::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 28% 0 0;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, rgba(20, 18, 24, 0.66));
+}
+
+.personal-ai-home .callout[data-callout="home-cover"] h1 {
+  position: absolute;
+  z-index: 2;
+  left: clamp(1.35rem, 3vw, 2.6rem);
+  bottom: 3.35rem;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.96);
+  font-size: clamp(2.6rem, 5vw, 4.2rem);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.28);
+}
+
+.personal-ai-home .callout[data-callout="home-cover"] > .callout-content > p:last-child {
+  position: absolute;
+  z-index: 2;
+  left: clamp(1.4rem, 3vw, 2.65rem);
+  right: 1.4rem;
+  bottom: 1.45rem;
+  color: rgba(255, 255, 255, 0.84);
+  font-size: clamp(0.82rem, 1.5vw, 1rem);
+  letter-spacing: 0.035em;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.3);
+}
+
+.personal-ai-home .callout[data-callout="home-grid"],
+.personal-ai-home .callout[data-callout="home-frontier-grid"],
+.personal-ai-home .callout[data-callout="home-utility-grid"],
+.personal-ai-home .callout[data-callout="home-dashboard"],
+.personal-ai-home .callout[data-callout="home-insight-grid"] {
+  margin: 1.1rem 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+}
+
+.personal-ai-home .callout[data-callout="home-grid"] > .callout-title,
+.personal-ai-home .callout[data-callout="home-frontier-grid"] > .callout-title,
+.personal-ai-home .callout[data-callout="home-utility-grid"] > .callout-title,
+.personal-ai-home .callout[data-callout="home-dashboard"] > .callout-title,
+.personal-ai-home .callout[data-callout="home-insight-grid"] > .callout-title {
+  display: none;
+}
+
+.personal-ai-home .callout[data-callout="home-grid"] > .callout-content,
+.personal-ai-home .callout[data-callout="home-frontier-grid"] > .callout-content,
+.personal-ai-home .callout[data-callout="home-utility-grid"] > .callout-content,
+.personal-ai-home .callout[data-callout="home-dashboard"] > .callout-content,
+.personal-ai-home .callout[data-callout="home-insight-grid"] > .callout-content {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin: -4px;
+  padding: 4px;
+  overflow: visible;
+}
+
+.personal-ai-home .callout[data-callout="home-grid"] > .callout-content > .callout,
+.personal-ai-home .callout[data-callout="home-frontier-grid"] > .callout-content > .callout,
+.personal-ai-home .callout[data-callout="home-utility-grid"] > .callout-content > .callout,
+.personal-ai-home .callout[data-callout="home-dashboard"] > .callout-content > .callout,
+.personal-ai-home .callout[data-callout="home-insight-grid"] > .callout-content > .callout {
+  position: relative;
+  margin: 0;
+  padding: 1.05rem 1.1rem 1.15rem;
+  overflow: hidden;
+  border: 0;
+  border-radius: calc(var(--radius-l, 12px) + 2px);
+  corner-shape: var(--corner-shape, superellipse(1.1));
+  background: var(--home-surface);
+  box-shadow:
+    inset 0 0 0 1px var(--home-line),
+    var(--shadow-tactile, 0 2px 8px -2px rgba(0, 0, 0, 0.05));
+  transition:
+    transform 480ms cubic-bezier(0.32, 0.72, 0, 1),
+    box-shadow 480ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.personal-ai-home .callout[data-callout="home-grid"] > .callout-content > .callout:hover,
+.personal-ai-home .callout[data-callout="home-frontier-grid"] > .callout-content > .callout:hover,
+.personal-ai-home .callout[data-callout="home-utility-grid"] > .callout-content > .callout:hover,
+.personal-ai-home .callout[data-callout="home-dashboard"] > .callout-content > .callout:hover,
+.personal-ai-home .callout[data-callout="home-insight-grid"] > .callout-content > .callout:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--home-accent) 30%, transparent),
+    0 8px 22px rgba(0, 0, 0, 0.035);
+}
+
+.personal-ai-home .callout[data-callout="home-grid"] > .callout-content > .callout:nth-child(1) { grid-column: span 5; }
+.personal-ai-home .callout[data-callout="home-grid"] > .callout-content > .callout:nth-child(2) { grid-column: span 4; }
+.personal-ai-home .callout[data-callout="home-grid"] > .callout-content > .callout:nth-child(3) { grid-column: span 3; }
+.personal-ai-home .callout[data-callout="home-frontier-grid"] > .callout-content > .callout { grid-column: span 3; }
+.personal-ai-home .callout[data-callout="home-utility-grid"] > .callout-content > .callout { grid-column: span 6; }
+.personal-ai-home .callout[data-callout="home-dashboard"] > .callout-content > .callout:first-child { grid-column: span 4; }
+.personal-ai-home .callout[data-callout="home-dashboard"] > .callout-content > .callout:not(:first-child) { grid-column: span 2; }
+.personal-ai-home .callout[data-callout="home-insight-grid"] > .callout-content > .callout:nth-child(1) { grid-column: span 7; }
+.personal-ai-home .callout[data-callout="home-insight-grid"] > .callout-content > .callout:nth-child(2) { grid-column: span 5; }
+.personal-ai-home .callout[data-callout="home-insight-grid"] > .callout-content > .callout:nth-child(3) { grid-column: 1 / -1; }
+
+.personal-ai-home .callout[data-callout^="domain-"] .callout-title,
+.personal-ai-home .callout[data-callout="frontier"] .callout-title,
+.personal-ai-home .callout[data-callout="projects"] .callout-title,
+.personal-ai-home .callout[data-callout="system"] .callout-title,
+.personal-ai-home .callout[data-callout="home-kpi"] .callout-title,
+.personal-ai-home .callout[data-callout="home-landscape"] .callout-title,
+.personal-ai-home .callout[data-callout="home-evidence"] .callout-title,
+.personal-ai-home .callout[data-callout="home-rhythm"] .callout-title {
+  margin-bottom: 0.65rem;
+  color: var(--home-accent);
+  font-size: 1.02rem;
+}
+
+.personal-ai-home .callout[data-callout^="domain-"] .callout-icon,
+.personal-ai-home .callout[data-callout="frontier"] .callout-icon,
+.personal-ai-home .callout[data-callout="projects"] .callout-icon,
+.personal-ai-home .callout[data-callout="system"] .callout-icon,
+.personal-ai-home .callout[data-callout="home-kpi"] .callout-icon,
+.personal-ai-home .callout[data-callout="home-landscape"] .callout-icon,
+.personal-ai-home .callout[data-callout="home-evidence"] .callout-icon,
+.personal-ai-home .callout[data-callout="home-rhythm"] .callout-icon {
+  display: none;
+}
+
+.personal-ai-home .callout[data-callout^="domain-"]::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: var(--home-accent);
+  opacity: 0.55;
+}
+
+.personal-ai-home .callout-content p:last-child {
+  margin-bottom: 0;
+}
+
+/* 普通 Dataview 查询构成只读仪表盘，不开放 DataviewJS。 */
+.personal-ai-home .callout[data-callout="home-dashboard"] {
+  margin-bottom: 0.8rem;
+}
+
+.personal-ai-home .callout[data-callout="home-dashboard"] > .callout-content > .callout {
+  min-height: 8.3rem;
+}
+
+.personal-ai-home .callout[data-callout="home-dashboard"] > .callout-content > .callout:first-child {
+  background: color-mix(in srgb, var(--home-accent) 9%, var(--home-surface));
+}
+
+.personal-ai-home .callout[data-callout="home-kpi"] .callout-title {
+  margin-bottom: 0;
+  color: var(--text-faint);
+  font-size: var(--font-ui-smaller);
+  letter-spacing: 0.08em;
+}
+
+.personal-ai-home .callout[data-callout="home-kpi"] .block-language-dataview {
+  margin: auto 0 0.25rem;
+}
+
+.personal-ai-home .callout[data-callout="home-kpi"] .table-view-table,
+.personal-ai-home .callout[data-callout="home-kpi"] .table-view-table tbody,
+.personal-ai-home .callout[data-callout="home-kpi"] .table-view-table tr,
+.personal-ai-home .callout[data-callout="home-kpi"] .table-view-table td {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.personal-ai-home .callout[data-callout="home-kpi"] .table-view-table thead {
+  display: none;
+}
+
+.personal-ai-home .callout[data-callout="home-kpi"] .table-view-table td {
+  color: var(--text-normal);
+  font-size: clamp(2.15rem, 4vw, 3.25rem);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 0.95;
+}
+
+.personal-ai-home .callout[data-callout="home-dashboard"] > .callout-content > .callout:first-child .table-view-table td {
+  color: var(--home-accent);
+  font-size: clamp(3.3rem, 7vw, 5rem);
+}
+
+.personal-ai-home .callout[data-callout="home-kpi"] .callout-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.personal-ai-home .callout[data-callout="home-kpi"] .callout-content > p {
+  color: var(--text-faint);
+  font-size: var(--font-ui-smaller);
+}
+
+.personal-ai-home .callout[data-callout="home-insight-grid"] > .callout-content > .callout {
+  min-height: 23rem;
+}
+
+.personal-ai-home .callout[data-callout="home-insight-grid"] .table-view-table {
+  width: 100%;
+  margin-top: 0.75rem;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--font-ui-small);
+}
+
+.personal-ai-home .callout[data-callout="home-insight-grid"] .table-view-table th,
+.personal-ai-home .callout[data-callout="home-insight-grid"] .table-view-table td {
+  padding: 0.5rem 0.45rem;
+  border-color: var(--home-line);
+}
+
+.personal-ai-home .callout[data-callout="home-evidence"] .table-view-table td:last-child {
+  color: var(--home-accent);
+  font-size: 1.6rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.personal-ai-home .callout[data-callout="home-rhythm"] .table-view-table tbody tr {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--home-accent) 9%, transparent),
+    transparent 68%
+  );
+}
+
+.personal-ai-home .internal-embed.markdown-embed,
+.personal-ai-home .internal-embed.file-embed {
+  border: 0;
+}
+
+.personal-ai-home .bases-embed {
+  --link-color: var(--home-link);
+  margin: 1rem 0 1.6rem;
+  overflow: hidden;
+  border: 1px solid var(--home-line);
+  border-radius: calc(var(--radius-l, 12px) + 2px);
+  corner-shape: var(--corner-shape, superellipse(1.1));
+  background: var(--home-surface);
+  box-shadow: none;
+}
+
+/* Chart Bases sit inside insight cards; avoid drawing a second card around them. */
+.personal-ai-home .callout[data-callout="home-landscape"] .bases-embed,
+.personal-ai-home .callout[data-callout="home-rhythm"] .bases-embed {
+  margin: 0.5rem -0.35rem -0.35rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.personal-ai-home .callout[data-callout="home-landscape"] .bases-chart-container,
+.personal-ai-home .callout[data-callout="home-rhythm"] .bases-chart-container {
+  min-height: 320px;
+}
+
+.personal-ai-home .callout[data-callout="home-landscape"] .bases-chart-label,
+.personal-ai-home .callout[data-callout="home-rhythm"] .bases-chart-label {
+  fill: var(--text-muted);
+}
+
+body.theme-dark .personal-ai-home .callout[data-callout="home-cover"] img {
+  filter: brightness(0.76) saturate(0.72) contrast(1.04);
+}
+
+.personal-ai-home .bases-toolbar {
+  display: none;
+}
+
+.personal-ai-home .bases-cards-item {
+  border-color: var(--home-line);
+  border-radius: 0.65rem;
+  background: color-mix(in srgb, var(--background-primary) 72%, transparent);
+  box-shadow: none;
+}
+
+.personal-ai-home .bases-cards-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.035);
+  transition:
+    transform 420ms cubic-bezier(0.32, 0.72, 0, 1),
+    box-shadow 420ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.personal-ai-home a.internal-link {
+  color: var(--home-link);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+}
+
+/* Obsidian 双侧栏会压缩正文；以内容窗格而非整扇窗口决定卡片排布。 */
+@container home-pane (max-width: 760px) {
+  .personal-ai-home .callout[data-callout="home-grid"] > .callout-content,
+  .personal-ai-home .callout[data-callout="home-frontier-grid"] > .callout-content,
+  .personal-ai-home .callout[data-callout="home-utility-grid"] > .callout-content,
+  .personal-ai-home .callout[data-callout="home-dashboard"] > .callout-content,
+  .personal-ai-home .callout[data-callout="home-insight-grid"] > .callout-content {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .personal-ai-home .callout[data-callout="home-grid"] > .callout-content > .callout:nth-child(1),
+  .personal-ai-home .callout[data-callout="home-utility-grid"] > .callout-content > .callout,
+  .personal-ai-home .callout[data-callout="home-dashboard"] > .callout-content > .callout:first-child,
+  .personal-ai-home .callout[data-callout="home-insight-grid"] > .callout-content > .callout {
+    grid-column: 1 / -1;
+  }
+
+  .personal-ai-home .callout[data-callout="home-grid"] > .callout-content > .callout:nth-child(2),
+  .personal-ai-home .callout[data-callout="home-grid"] > .callout-content > .callout:nth-child(3),
+  .personal-ai-home .callout[data-callout="home-frontier-grid"] > .callout-content > .callout,
+  .personal-ai-home .callout[data-callout="home-dashboard"] > .callout-content > .callout:not(:first-child) {
+    grid-column: span 1;
+  }
+}
+
+@container home-pane (max-width: 520px) {
+  .personal-ai-home .callout[data-callout="home-grid"] > .callout-content,
+  .personal-ai-home .callout[data-callout="home-frontier-grid"] > .callout-content,
+  .personal-ai-home .callout[data-callout="home-utility-grid"] > .callout-content,
+  .personal-ai-home .callout[data-callout="home-dashboard"] > .callout-content,
+  .personal-ai-home .callout[data-callout="home-insight-grid"] > .callout-content {
+    grid-template-columns: 1fr;
+  }
+
+  .personal-ai-home .callout[data-callout="home-grid"] > .callout-content > .callout,
+  .personal-ai-home .callout[data-callout="home-frontier-grid"] > .callout-content > .callout,
+  .personal-ai-home .callout[data-callout="home-utility-grid"] > .callout-content > .callout,
+  .personal-ai-home .callout[data-callout="home-dashboard"] > .callout-content > .callout,
+  .personal-ai-home .callout[data-callout="home-insight-grid"] > .callout-content > .callout {
+    grid-column: 1;
+  }
+}
+
+@media (max-width: 800px) {
+  .personal-ai-home h1 {
+    margin-top: 1.4rem;
+    font-size: clamp(2.25rem, 12vw, 3.5rem);
+  }
+
+  .personal-ai-home h2 {
+    margin-top: 2.8rem;
+  }
+
+  .personal-ai-home .callout[data-callout="home-grid"] > .callout-content,
+  .personal-ai-home .callout[data-callout="home-frontier-grid"] > .callout-content,
+  .personal-ai-home .callout[data-callout="home-utility-grid"] > .callout-content,
+  .personal-ai-home .callout[data-callout="home-dashboard"] > .callout-content,
+  .personal-ai-home .callout[data-callout="home-insight-grid"] > .callout-content {
+    grid-template-columns: 1fr;
+  }
+
+  .personal-ai-home .callout[data-callout="home-grid"] > .callout-content > .callout,
+  .personal-ai-home .callout[data-callout="home-frontier-grid"] > .callout-content > .callout,
+  .personal-ai-home .callout[data-callout="home-utility-grid"] > .callout-content > .callout,
+  .personal-ai-home .callout[data-callout="home-dashboard"] > .callout-content > .callout,
+  .personal-ai-home .callout[data-callout="home-insight-grid"] > .callout-content > .callout {
+    grid-column: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .personal-ai-home .callout,
+  .personal-ai-home .bases-cards-item {
+    transition: none !important;
+  }
+}

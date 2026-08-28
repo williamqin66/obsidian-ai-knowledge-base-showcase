@@ -1,0 +1,59 @@
+filters:
+  and:
+    - file.inFolder("20 Wiki")
+    - 'type == "wiki"'
+formulas:
+  evidence_count: 'if(note.sources, list(note.sources).length, 0)'
+  evidence: 'if(formula.evidence_count == 0, "暂无来源", if(formula.evidence_count == 1, "需要第二来源", formula.evidence_count + " 份来源"))'
+  grown: 'if(note.updated, date(note.updated.toString()), file.mtime)'
+  continue: 'link(file.path + "#Open Questions", "继续追问 →")'
+properties:
+  file.name:
+    displayName: 知识
+  note.domain:
+    displayName: 领域
+  note.status:
+    displayName: 状态
+  note.updated:
+    displayName: 生长于
+  formula.evidence:
+    displayName: 证据
+  formula.grown:
+    displayName: 最近生长
+  formula.continue:
+    displayName: 下一步
+views:
+  - type: cards
+    name: 新叶
+    limit: 6
+    order:
+      - file.name
+      - note.domain
+      - formula.evidence
+      - note.updated
+    sort:
+      - property: formula.grown
+        direction: DESC
+      - property: file.name
+        direction: ASC
+    cardSize: 230
+  - type: table
+    name: 未竟之问
+    limit: 6
+    filters:
+      and:
+        - 'note.status == "seed"'
+    order:
+      - file.name
+      - note.domain
+      - formula.evidence
+      - formula.continue
+      - note.updated
+    sort:
+      - property: formula.evidence_count
+        direction: ASC
+      - property: formula.grown
+        direction: ASC
+      - property: file.name
+        direction: ASC
+    rowHeight: short
